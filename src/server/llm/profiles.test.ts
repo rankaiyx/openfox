@@ -38,6 +38,27 @@ describe('profiles', () => {
       expect(profile.topP).toBe(1.0)
     })
 
+    it('returns Qwen4 profile matching the model card for coding (thinking mode)', () => {
+      const profile = getModelProfile('Qwen4-35B-A3B')
+
+      expect(profile.name).toBe('Qwen4')
+      expect(profile.temperature).toBe(1.0)
+      expect(profile.topP).toBe(0.95)
+      expect(profile.topK).toBe(20)
+      expect(profile.defaultMaxTokens).toBeGreaterThanOrEqual(50000)
+      expect(profile.supportsVision).toBe(true)
+    })
+
+    it('returns Qwen4 profile for quantized and prefixed model names', () => {
+      const variants = ['qwen4-35b-a3b-ud-q4_k_xl', 'Qwen/Qwen4-35B-A3B', 'unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL']
+
+      for (const model of variants) {
+        const profile = getModelProfile(model)
+        expect(profile.name).toBe('Qwen4')
+        expect(profile.temperature).toBe(1.0)
+      }
+    })
+
     it('returns Qwen3.8 profile matching the model card for coding (thinking mode)', () => {
       const profile = getModelProfile('qwen3.8-27b')
 

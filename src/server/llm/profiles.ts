@@ -60,6 +60,25 @@ const MODEL_PROFILES: Array<{ pattern: string; profile: ModelProfile }> = [
     },
   },
   {
+    pattern: 'qwen4',
+    profile: {
+      name: 'Qwen4',
+      // Per Qwen4-35B-A3B model card (thinking mode — the default for coding
+      // sessions): "temperature=1.0, top_p=0.95, top_k=20". The card's
+      // non-thinking set (0.7 / 0.80 / presence_penalty 1.5) is applied by
+      // servers that ship the card (e.g. Strata); the client sends the
+      // thinking set and lets the server merge per key.
+      temperature: 1.0,
+      topP: 0.95,
+      topK: 20,
+      // The card suggests up to 262144 reasoning / 131072 answer tokens for
+      // agentic tasks; keep a large budget like Qwen3.8 (clamped to the
+      // model's context window at request time).
+      defaultMaxTokens: 50000,
+      supportsVision: true,
+    },
+  },
+  {
     pattern: 'qwen3-coder-next',
     profile: {
       name: 'Qwen3-Coder-Next',
